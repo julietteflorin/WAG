@@ -2,7 +2,6 @@
 import serial
 import RPi.GPIO as GPIO
 import time
-import threading
 import math
 
 ## Functions
@@ -100,10 +99,10 @@ try:
     while True:
         distance = read_tfluna_data() #read the information of the LiDAR
 
-        switch_vibration_mode(second_vibrator, duration, DC)
+        switch_vibration_mode(second_vibrator, duration, DutyCycle)
 
         # Create the vibration
-        switch_vibration_mode(first_vibrator, duration, DC)
+        switch_vibration_mode(first_vibrator, duration, DutyCycle)
 
 except KeyboardInterrupt:          # trap a CTRL+C keyboard interrupt
     pass
