@@ -19,6 +19,7 @@ wait = [0.1, 0.1, 0.1, 0.1]                         # Define the waiting time be
 
 ## Define the 'scale playing' function
 def scale(tune, duty, duration, wait):
+    """Function to play the melody we created"""
     for i in range(len(tune)):
         p.ChangeFrequency(tune[i])      # Set the frequency of the PWM signal
         p.start(duty)                   # Start the PWM with the specified duty cycle
