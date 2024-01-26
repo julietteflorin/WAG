@@ -2,7 +2,7 @@
 from time import sleep
 import RPi.GPIO as GPIO
 
-## Setup the GPIO for PWM on pin12 {GPIO18}
+## Setup the GPIO for PWM on pin16 {GPIO23}
 
 GPIO.setwarnings(False)                             # Disable warnings
 GPIO.setmode(GPIO.BCM)                              # Broadcom pin-numbering scheme
@@ -19,6 +19,7 @@ wait = [0.1, 0.1, 0.1, 0.1]                         # Define the waiting time be
 
 # Define the 'scale playing' function
 def scale(tune, duty, duration, wait):
+    """Function to play the melody we created"""
     for i in range(len(tune)):
         p.ChangeFrequency(tune[i])      # Set the frequency of the PWM signal
         p.start(duty)                   # Start the PWM with the specified duty cycle
