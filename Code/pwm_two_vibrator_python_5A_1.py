@@ -20,37 +20,36 @@ def read_tfluna_data():
 
 #  *** To set up and clear GPIO ***
 def setupGpio(gpioPinNum):
-    '''Connection to the Haptic sensor'''
+    """Connection to the Haptic sensor"""
     GPIO.setmode(GPIO.BCM) # Broadcom pin-numbering scheme
     GPIO.setup(gpioPinNum, GPIO.OUT)
     return
 
 def cleanupGpio():
-    '''clear GPIO'''
+    """clear GPIO"""
     GPIO.cleanup()
     return
 
 # *** GPIO PWM Mode Setup and PWM Output ***
 def setGpioPinPwmMode(gpioPinNum, frequency):
+    """Function to set the pin for the PWM"""
     pwmPinObject = GPIO.PWM(gpioPinNum, frequency)
     return pwmPinObject
 
-def pwm_ChangeFrequency(pwmPinObject, frequency):
-    pwmPinObject.ChangeFrequency(frequency)
-    return
 
 def pwm_ChangeDutyCycle(pwmPinObject, DC):
+    """Function to change the DutyCycle"""
     pwmPinObject.ChangeDutyCycle(DC)
-    return
 
 #  *** GPIO PWM Start and Stop ***
 def PWM_Start(pwm_Object, initDutyCycle):
+    """Function to start the PWM"""
     pwm_Object.start(initDutyCycle)
-    return
 
 def Pwm_Stop(pwmPinObject):
+    """Function to stop the PWM"""
     pwmPinObject.stop()
-    return
+
 
 def switch_vibration_mode(Object, duration, DC):
     """Function to switch to vibration mode"""
@@ -73,7 +72,6 @@ ser = serial.Serial(
     baudrate=115200,
     timeout=0
 )
-print('  Begin setPwm, ...')
 
 gpioPinNum_1   =   4 # Pin for GPIO for the first vibrator
 gpioPinNum_2 = 27 # Pin for GPIO for the second vibrator
@@ -111,6 +109,6 @@ except KeyboardInterrupt:          # trap a CTRL+C keyboard interrupt
     pass
 
 finally:
-    first_vibrator.stop()
-    second_vibrator.stop()
+    Pwm_Stop(first_vibrator)
+    Pwm_Stop(second_vibrator)
     cleanupGpio()               # resets all GPIO ports used by this program
