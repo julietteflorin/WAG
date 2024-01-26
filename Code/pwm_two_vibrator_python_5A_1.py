@@ -99,6 +99,9 @@ try:
     while True:
         distance = read_tfluna_data() #read the information of the LiDAR
 
+        # Calculates the Intensity felt according to distance
+        DC = DutyCycle(distance)
+
         switch_vibration_mode(second_vibrator, duration, DC)
 
         # Create the vibration
