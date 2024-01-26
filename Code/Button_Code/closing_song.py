@@ -14,7 +14,7 @@ p.stop()                                            # Stop the PWM
 
 # Define a list of musical note frequencies
 notes = [622.25, 830.61, 783.99, 523.25]
-duration = [0.5, 0.5, 1, 1]                         # Define the duration of the musical notes
+duration = [0.3, 0.3, 0.5, 0.5]                         # Define the duration of the musical notes
 wait = [0.1, 0.1, 0.1, 0.1]                         # Define the waiting time between the musical notes
 
 # Define the 'scale playing' function
