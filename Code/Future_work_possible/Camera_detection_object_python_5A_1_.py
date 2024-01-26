@@ -15,7 +15,7 @@ right = first_image_array.shape[1] #width of the image
 
 while True :
     # New screenshot of an image from the camera
-    second_image_array = capture.read()
+    check, second_image_array = capture.read()
 
     # Zone we want to look at
     zone_first = first_image_array[top:bottom, left:right]
