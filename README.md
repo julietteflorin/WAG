@@ -11,8 +11,11 @@ In this Git you will find details on our project.
 - Report 
 - Final presentation
 - Poster
-- Tuto: how it works
-- Code: Python final code and code for the camera, Matlab code
+- Tuto: How it works
+- Code: - Button code 
+        - Python final code 
+        - Code for the camera
+        - Matlab code
 - Documents relaited to our work: This takles how we worked:
     - Gantts Used 
     - Logo 
