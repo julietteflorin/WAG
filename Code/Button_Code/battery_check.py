@@ -6,7 +6,7 @@ import math
 
 pijuice = PiJuice(1, 0x14)               # Instantiate PiJuice interface object
 
-## Setup the GPIO for PWM on pin16 {GPIO26}
+## Setup the GPIO for PWM on pin16 {GPIO23}
 
 GPIO.setwarnings(False)                  # Disable warnings
 GPIO.setmode(GPIO.BCM)                   # Broadcom pin-numbering scheme
