@@ -1,6 +1,8 @@
+#! /usr/bin/python3
 from time import sleep
 import RPi.GPIO as GPIO
 from pijuice import PiJuice              # Import pijuice module
+import math
 
 pijuice = PiJuice(1, 0x14)               # Instantiate PiJuice interface object
 
@@ -19,7 +21,7 @@ p.stop()                                 # Stop the PWM immediately
 notes = [32.70, 65.41, 130.81, 261.63, 523.25, 1046.50, 2093, 4186.01, 8372.02, 16744.04]
 
 # Get the battery charge level and divide it by 10 (flooring the result)
-battery = floor(pijuice.status.GetChargeLevel()/10)
+battery = math.floor(pijuice.status.GetChargeLevel()['data']/10)
 
 p.ChangeFrequency(notes[battery])             # Change the frequency of the PWM with the change of battery charge level
 p.start(50)                             # Start the PWM with a duty cycle of 50%
