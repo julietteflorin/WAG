@@ -39,8 +39,8 @@ def pwm_ChangeFrequency(pwmPinObject, frequency):
     pwmPinObject.ChangeFrequency(frequency)
     return
 
-def pwm_ChangeDutyCycle(pwmPinObject, dutyCycle):
-    pwmPinObject.ChangeDutyCycle(dutyCycle)
+def pwm_ChangeDutyCycle(pwmPinObject, DC):
+    pwmPinObject.ChangeDutyCycle(DC)
     return
 
 #  *** GPIO PWM Start and Stop ***
@@ -52,18 +52,18 @@ def Pwm_Stop(pwmPinObject):
     pwmPinObject.stop()
     return
 
-def switch_vibration_mode(Object, duration, dutyCycle):
+def switch_vibration_mode(Object, duration, DC):
     """Function to switch to vibration mode"""
-    pwm_ChangeDutyCycle(Object, dutyCycle)
+    pwm_ChangeDutyCycle(Object, DC)
     time.sleep(duration) # do the pwm for time of duration
 
 def DutyCycle(distance) :
     """ Calculates the duty cycle depending on the distance, from 0 to 100% """
     if distance <= 3 :
-        dutyCycle =  100 - 30 * distance
+        DC =  100 - 30 * distance
     else :
-        dutyCycle = 0
-    return dutyCycle
+        DC = 0
+    return DC
 
 
 ## Main
@@ -78,7 +78,7 @@ print('  Begin setPwm, ...')
 gpioPinNum_1   =   4 # Pin for GPIO for the first vibrator
 gpioPinNum_2 = 27 # Pin for GPIO for the second vibrator
 frequency_vibrators   =   1000 # Frequency at the beginning
-dutyCycle    =   0 # Duty Cycle at the beginning
+DC    =   0 # Duty Cycle at the beginning
 duration = 0.05
 
 # Set GPIO first vibrator
@@ -89,20 +89,20 @@ setupGpio(gpioPinNum_2)
 # Creat PWM OBJECTs :
 ## Second vibrator :
 second_vibrator = setGpioPinPwmMode(gpioPinNum_2, frequency_vibrators) # Set first Mode of the first vibrator
-PWM_Start(second_vibrator, dutyCycle) # Start PWM of the second vibrator
+PWM_Start(second_vibrator, DC) # Start PWM of the second vibrator
 ## First vibrator :
 first_vibrator = setGpioPinPwmMode(gpioPinNum_1, frequency_vibrators) # Set first Mode of the first vibrator
-PWM_Start(first_vibrator, dutyCycle) # Start PWM of the first vibrator
+PWM_Start(first_vibrator, DC) # Start PWM of the first vibrator
 
 
 try:
     while True:
         distance = read_tfluna_data() #read the information of the LiDAR
 
-        switch_vibration_mode(second_vibrator, duration, DutyCycle)
+        switch_vibration_mode(second_vibrator, duration, DC)
 
         # Create the vibration
-        switch_vibration_mode(first_vibrator, duration, DutyCycle)
+        switch_vibration_mode(first_vibrator, duration, DC)
 
 except KeyboardInterrupt:          # trap a CTRL+C keyboard interrupt
     pass
