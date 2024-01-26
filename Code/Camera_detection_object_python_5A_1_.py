@@ -1,19 +1,19 @@
 import cv2
 
 # Initialization of the camera
-capture = cv2.VideoCapture(0) #0 is the index if there are different cameras
+capture = cv2.VideoCapture(0) #0 is the index to indicate there is only one camera
 
 # Screenshot of the first image from the camera
 lecture_ok, first_image_array = capture.read() #lecture_ok is a boolean that indicates if the lecture of the frame did not encountered any problem, first_image_table is an array of the image
 
 # Definition of the zone we are interested in : rectangle at the top of the image 
 top = 0
-bottom = 616  #616 pixels from the top > we detect 1/4 of the image, the total image is 2464 pixels
+bottom = 616  #616 pixels from the top > we detect 1/4 of the image (the total image is 2464 pixels)
 left = 0
 right = first_image_array.shape[1] #width of the image
 
 
-While True :
+while True :
     # New screenshot of an image from the camera
     second_image_array = capture.read()
 
@@ -48,5 +48,3 @@ While True :
 # Ressources release
 capture.release()
 cv2.destroyAllWindows()
-
-
