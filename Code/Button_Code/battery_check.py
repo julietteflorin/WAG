@@ -1,23 +1,30 @@
 from time import sleep
 import RPi.GPIO as GPIO
-from pijuice import PiJuice # Import pijuice module
+from pijuice import PiJuice              # Import pijuice module
 
-pijuice = PiJuice(1, 0x14) # Instantiate PiJuice interface object
+pijuice = PiJuice(1, 0x14)               # Instantiate PiJuice interface object
 
 ## Setup the GPIO for PWM on pin16 {GPIO26}
-GPIO.setwarnings(False)
-GPIO.setmode(GPIO.BCM)
-GPIO.setup(23, GPIO.OUT)
-p = GPIO.PWM(23, 220)
-p.stop()
+
+GPIO.setwarnings(False)                  # Disable warnings
+GPIO.setmode(GPIO.BCM)                   # Broadcom pin-numbering scheme
+GPIO.setup(23, GPIO.OUT)                 # Set up GPIO pin 23 as an output
+
+# Create a PWM (Pulse Width Modulation) object on GPIO pin 23 with a frequency of 220 Hz
+p = GPIO.PWM(23, 220)               
+p.stop()                                 # Stop the PWM immediately
+
+# Define a list of musical note frequencies
 
 notes = [32.70, 65.41, 130.81, 261.63, 523.25, 1046.50, 2093, 4186.01, 8372.02, 16744.04]
 
+# Get the battery charge level and divide it by 10 (flooring the result)
+
 battery = floor(pijuice.status.GetChargeLevel()/10)
 
-p.ChangeFrequency(notes[i])
-p.start(50)
-sleep(1)
+p.ChangeFrequency(notes[i])             # Change the frequency of the PWM to the ith note in the 'notes' list
+p.start(50)                             # Start the PWM with a duty cycle of 50%
+sleep(1)                                # pause during 1 second
 p.stop()
 sleep(0.5)
 
